@@ -1,0 +1,30 @@
+package com.books.store.controller;
+
+import com.books.store.request.BooksRequest;
+import com.books.store.response.ApiResponse;
+import com.books.store.response.BooksResponse;
+import com.books.store.service.BooksService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
+
+import java.io.IOException;
+
+@RestController
+@RequiredArgsConstructor
+@RequestMapping("/books-store/api/v1/books")
+public class BooksController {
+
+    private final BooksService booksService;
+
+    @PostMapping()
+    public ResponseEntity<ApiResponse> books(@RequestBody BooksRequest request) throws IOException {
+        BooksResponse booksResponse = booksService.addBook(request);
+        return ResponseEntity.ok(ApiResponse.builder()
+                .withCode(200)
+                .withMessage("Book added successfully")
+                .withData(booksResponse)
+                .build());
+    }
+}

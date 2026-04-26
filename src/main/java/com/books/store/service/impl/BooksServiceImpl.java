@@ -1,0 +1,39 @@
+package com.books.store.service.impl;
+
+import com.books.store.mapper.BooksStoreMapper;
+import com.books.store.model.BooksModel;
+import com.books.store.repository.BooksRepository;
+import com.books.store.request.BooksRequest;
+import com.books.store.response.BooksResponse;
+import com.books.store.service.BooksService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
+
+import java.io.IOException;
+
+import static com.books.store.mapper.BooksStoreMapper.toBooksModel;
+import static com.books.store.mapper.BooksStoreMapper.toBooksResponse;
+
+/**
+ * Books service class, this class help to perform books management system by interating between controller and database.
+ */
+@Service
+@RequiredArgsConstructor
+public class BooksServiceImpl implements BooksService {
+
+    private final BooksRepository booksRepository;
+
+    /**
+     * add books into database
+     *
+     * @param request request object
+     * @return response object
+     */
+    @Override
+    public BooksResponse addBook(BooksRequest request) {
+        BooksModel booksModel = toBooksModel(request);
+        booksModel = booksRepository.save(booksModel);
+        return toBooksResponse(booksModel);
+    }
+}
