@@ -8,15 +8,13 @@ import com.books.store.response.BooksResponse;
 import com.books.store.service.BooksService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import org.springframework.web.multipart.MultipartFile;
-
-import java.io.IOException;
+import java.util.List;
 
 import static com.books.store.mapper.BooksStoreMapper.toBooksModel;
 import static com.books.store.mapper.BooksStoreMapper.toBooksResponse;
 
 /**
- * Books service class, this class help to perform books management system by interating between controller and database.
+ * Books service class, this class help to perform books management system by interacting between controller and database.
  */
 @Service
 @RequiredArgsConstructor
@@ -35,5 +33,16 @@ public class BooksServiceImpl implements BooksService {
         BooksModel booksModel = toBooksModel(request);
         booksModel = booksRepository.save(booksModel);
         return toBooksResponse(booksModel);
+    }
+
+    /**
+     * List of book responses
+     *
+     * @return List of responses
+     */
+    @Override
+    public List<BooksResponse> getBooks() {
+       List<BooksModel> books = booksRepository.findAll();
+       return books.stream().map(BooksStoreMapper::toBooksResponse).toList();
     }
 }

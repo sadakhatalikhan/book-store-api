@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
+import java.util.List;
 
 @RestController
 @RequiredArgsConstructor
@@ -25,6 +26,16 @@ public class BooksController {
                 .withCode(200)
                 .withMessage("Book added successfully")
                 .withData(booksResponse)
+                .build());
+    }
+
+    @GetMapping()
+    public ResponseEntity<ApiResponse> getBooks() {
+        List<BooksResponse> responses = booksService.getBooks();
+        return ResponseEntity.ok(ApiResponse.builder()
+                .withCode(200)
+                .withMessage("Books retrieved successfully")
+                .withData(responses)
                 .build());
     }
 }
