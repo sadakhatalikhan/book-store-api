@@ -40,12 +40,21 @@ public class BooksController {
 
     @GetMapping("/{emailId}")
     public ResponseEntity<ApiResponse> getBookById(@PathVariable String emailId) {
-        System.out.println("EmailAddress:: "+emailId);
+
         BooksResponse responses = booksService.getBookByEmailId(emailId);
         return ResponseEntity.ok(ApiResponse.builder()
                 .withCode(200)
                 .withMessage("Book retrieved successfully")
                 .withData(responses)
+                .build());
+    }
+
+    @DeleteMapping("/{emailId}")
+    public ResponseEntity<ApiResponse> deleteBookById(@PathVariable String emailId) {
+        booksService.deleteBookByEmailId(emailId);
+        return ResponseEntity.ok(ApiResponse.builder()
+                .withCode(200)
+                .withMessage("Book deleted successfully")
                 .build());
     }
 }

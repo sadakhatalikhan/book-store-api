@@ -58,4 +58,15 @@ public class BooksServiceImpl implements BooksService {
         Optional<BooksModel> optionalBooks = booksRepository.findByEmailOfSeller(emailId);
         return optionalBooks.map(BooksStoreMapper::toBooksResponse).orElse(BooksResponse.builder().build());
     }
+
+    /**
+     * Delete book entry.
+     *
+     * @param emailId String
+     */
+    @Override
+    public void deleteBookByEmailId(String emailId) {
+        Optional<BooksModel> optionalBooks = booksRepository.findByEmailOfSeller(emailId);
+        optionalBooks.ifPresent(booksRepository::delete);
+    }
 }

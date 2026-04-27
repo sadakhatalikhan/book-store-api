@@ -9,4 +9,5 @@ public interface BooksService {
     BooksResponse addBook(BooksRequest request);
     List<BooksResponse> getBooks();
     BooksResponse getBookByEmailId(String emailId);
+    void deleteBookByEmailId(String emailId);
 }
