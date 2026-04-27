@@ -8,8 +8,8 @@ import lombok.*;
 @NoArgsConstructor
 @EqualsAndHashCode
 public class BooksRequest {
-    private String name_of_author;
-    private String name_of_book;
+    private String nameOfAuthor;
+    private String nameOfBook;
     private String cover;
-    private String email_of_seller;
+    private String emailOfSeller;
 }

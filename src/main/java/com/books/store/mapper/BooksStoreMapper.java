@@ -19,10 +19,10 @@ public class BooksStoreMapper {
      */
     public static BooksModel toBooksModel(BooksRequest request) {
         return BooksModel.builder()
-                .withName_of_book(request.getName_of_book())
+                .withNameOfBook(request.getNameOfBook())
                 .withCover(request.getCover())
-                .withEmail_of_seller(request.getEmail_of_seller())
-                .withName_of_author(request.getName_of_author())
+                .withEmailOfSeller(request.getEmailOfSeller())
+                .withNameOfAuthor(request.getNameOfAuthor())
                 .withStatus(String.valueOf(BooksStatus.ACTIVE))
                 .withCreatedDate(LocalDateTime.now())
                 .withUpdatedDate(LocalDateTime.now())
@@ -38,13 +38,13 @@ public class BooksStoreMapper {
     public static BooksResponse toBooksResponse(BooksModel booksModel) {
         return BooksResponse.builder()
                 .withId(booksModel.getId())
-                .withName_of_book(booksModel.getName_of_book())
+                .withNameOfBook(booksModel.getNameOfBook())
                 .withCover(booksModel.getCover())
-                .withEmail_of_seller(booksModel.getEmail_of_seller())
-                .withName_of_author(booksModel.getName_of_author())
+                .withEmailOfSeller(booksModel.getEmailOfSeller())
+                .withNameOfAuthor(booksModel.getNameOfAuthor())
                 .withStatus(booksModel.getStatus())
-                .withCreated_at(booksModel.getCreatedDate())
-                .withUpdated_at(booksModel.getUpdatedDate())
+                .withCreatedDate(booksModel.getCreatedDate())
+                .withUpdatedDate(booksModel.getUpdatedDate())
                 .build();
     }
 }

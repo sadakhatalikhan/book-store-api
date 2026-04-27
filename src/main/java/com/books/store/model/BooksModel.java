@@ -5,8 +5,6 @@ import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.Id;
 import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.mongodb.core.mapping.Document;
-
-import java.io.InputStream;
 import java.time.LocalDateTime;
 
 @Setter
@@ -19,10 +17,10 @@ public class BooksModel {
 
     @Id
     private String id;
-    private String name_of_author;
-    private String name_of_book;
+    private String nameOfAuthor;
+    private String nameOfBook;
     private String cover;
-    private String email_of_seller;
+    private String emailOfSeller;
     private String status;
     @CreatedDate
     private LocalDateTime createdDate;

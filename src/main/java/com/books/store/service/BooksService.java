@@ -8,4 +8,5 @@ import java.util.List;
 public interface BooksService {
     BooksResponse addBook(BooksRequest request);
     List<BooksResponse> getBooks();
+    BooksResponse getBookByEmailId(String emailId);
 }

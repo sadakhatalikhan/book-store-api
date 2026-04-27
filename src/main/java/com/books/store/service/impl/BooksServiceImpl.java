@@ -9,6 +9,7 @@ import com.books.store.service.BooksService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import java.util.List;
+import java.util.Optional;
 
 import static com.books.store.mapper.BooksStoreMapper.toBooksModel;
 import static com.books.store.mapper.BooksStoreMapper.toBooksResponse;
@@ -23,7 +24,7 @@ public class BooksServiceImpl implements BooksService {
     private final BooksRepository booksRepository;
 
     /**
-     * add books into database
+     * add books into database.
      *
      * @param request request object
      * @return response object
@@ -36,7 +37,7 @@ public class BooksServiceImpl implements BooksService {
     }
 
     /**
-     * List of book responses
+     * List of book responses.
      *
      * @return List of responses
      */
@@ -44,5 +45,17 @@ public class BooksServiceImpl implements BooksService {
     public List<BooksResponse> getBooks() {
        List<BooksModel> books = booksRepository.findAll();
        return books.stream().map(BooksStoreMapper::toBooksResponse).toList();
+    }
+
+    /**
+     *  Fetch book by id.
+     *
+     * @param emailId String type
+     * @return BooksResponse object
+     */
+    @Override
+    public BooksResponse getBookByEmailId(String emailId) {
+        Optional<BooksModel> optionalBooks = booksRepository.findByEmailOfSeller(emailId);
+        return optionalBooks.map(BooksStoreMapper::toBooksResponse).orElse(BooksResponse.builder().build());
     }
 }

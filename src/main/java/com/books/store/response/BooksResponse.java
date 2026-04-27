@@ -13,11 +13,11 @@ import java.time.LocalDateTime;
 @NoArgsConstructor
 public class BooksResponse {
     private String id;
-    private String name_of_author;
-    private String name_of_book;
+    private String nameOfAuthor;
+    private String nameOfBook;
     private String cover;
-    private String email_of_seller;
-    private LocalDateTime  created_at;
-    private LocalDateTime updated_at;
+    private String emailOfSeller;
+    private LocalDateTime  createdDate;
+    private LocalDateTime updatedDate;
     private String status;
 }

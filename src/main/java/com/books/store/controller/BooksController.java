@@ -7,7 +7,6 @@ import com.books.store.service.BooksService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
 import java.util.List;
@@ -35,6 +34,17 @@ public class BooksController {
         return ResponseEntity.ok(ApiResponse.builder()
                 .withCode(200)
                 .withMessage("Books retrieved successfully")
+                .withData(responses)
+                .build());
+    }
+
+    @GetMapping("/{emailId}")
+    public ResponseEntity<ApiResponse> getBookById(@PathVariable String emailId) {
+        System.out.println("EmailAddress:: "+emailId);
+        BooksResponse responses = booksService.getBookByEmailId(emailId);
+        return ResponseEntity.ok(ApiResponse.builder()
+                .withCode(200)
+                .withMessage("Book retrieved successfully")
                 .withData(responses)
                 .build());
     }
