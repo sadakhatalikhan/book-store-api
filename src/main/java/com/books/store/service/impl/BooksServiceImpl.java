@@ -31,6 +31,11 @@ public class BooksServiceImpl implements BooksService {
      */
     @Override
     public BooksResponse addBook(BooksRequest request) {
+        String emailId = request.getEmailOfSeller();
+        Optional<BooksModel> optionalBooksModel =  booksRepository.findByEmailOfSeller(emailId);
+        optionalBooksModel.ifPresent(booksModel -> {
+            throw new RuntimeException("Book with email id " + emailId + " already exists");
+        });
         BooksModel booksModel = toBooksModel(request);
         booksModel = booksRepository.save(booksModel);
         return toBooksResponse(booksModel);
@@ -56,7 +61,8 @@ public class BooksServiceImpl implements BooksService {
     @Override
     public BooksResponse getBookByEmailId(String emailId) {
         Optional<BooksModel> optionalBooks = booksRepository.findByEmailOfSeller(emailId);
-        return optionalBooks.map(BooksStoreMapper::toBooksResponse).orElse(BooksResponse.builder().build());
+        return optionalBooks.map(BooksStoreMapper::toBooksResponse)
+                .orElseThrow(() -> new RuntimeException("Book with email id " + emailId + " not found"));
     }
 
     /**
@@ -68,5 +74,20 @@ public class BooksServiceImpl implements BooksService {
     public void deleteBookByEmailId(String emailId) {
         Optional<BooksModel> optionalBooks = booksRepository.findByEmailOfSeller(emailId);
         optionalBooks.ifPresent(booksRepository::delete);
+    }
+
+    @Override
+    public BooksResponse updateBook(String emailId, BooksRequest request) {
+        Optional<BooksModel> optionalBooks = booksRepository.findByEmailOfSeller(emailId);
+        if(optionalBooks.isPresent()){
+            BooksModel booksModel = optionalBooks.get();
+            booksModel.setNameOfBook(request.getNameOfBook());
+            booksModel.setCover(request.getCover());
+            booksModel.setNameOfAuthor(request.getNameOfAuthor());
+            booksModel.setEmailOfSeller(request.getEmailOfSeller());
+            booksModel = booksRepository.save(booksModel);
+            return toBooksResponse(booksModel);
+        }
+        throw new RuntimeException("Book with email id " + emailId + " not found");
     }
 }

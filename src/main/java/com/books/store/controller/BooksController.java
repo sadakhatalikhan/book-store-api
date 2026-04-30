@@ -57,4 +57,14 @@ public class BooksController {
                 .withMessage("Book deleted successfully")
                 .build());
     }
+
+    @PutMapping("/{emailId}")
+    public ResponseEntity<ApiResponse> updateBooks(@PathVariable String emailId, @RequestBody BooksRequest request) {
+        BooksResponse response = booksService.updateBook(emailId, request);
+        return ResponseEntity.ok(ApiResponse.builder()
+                .withCode(200)
+                .withMessage("Book updated successfully")
+                .withData(response)
+                .build());
+    }
 }

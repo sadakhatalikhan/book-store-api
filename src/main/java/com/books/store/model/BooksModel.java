@@ -22,6 +22,7 @@ public class BooksModel {
     private String cover;
     private String emailOfSeller;
     private String status;
+    private String price;
     @CreatedDate
     private LocalDateTime createdDate;
     @LastModifiedDate

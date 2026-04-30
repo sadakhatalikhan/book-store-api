@@ -12,4 +12,5 @@ public class BooksRequest {
     private String nameOfBook;
     private String cover;
     private String emailOfSeller;
+    private String price;
 }

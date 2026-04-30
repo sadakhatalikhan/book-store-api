@@ -24,6 +24,7 @@ public class BooksStoreMapper {
                 .withEmailOfSeller(request.getEmailOfSeller())
                 .withNameOfAuthor(request.getNameOfAuthor())
                 .withStatus(String.valueOf(BooksStatus.ACTIVE))
+                .withPrice(request.getPrice())
                 .withCreatedDate(LocalDateTime.now())
                 .withUpdatedDate(LocalDateTime.now())
                 .build();
@@ -43,6 +44,7 @@ public class BooksStoreMapper {
                 .withEmailOfSeller(booksModel.getEmailOfSeller())
                 .withNameOfAuthor(booksModel.getNameOfAuthor())
                 .withStatus(booksModel.getStatus())
+                .withPrice(booksModel.getPrice())
                 .withCreatedDate(booksModel.getCreatedDate())
                 .withUpdatedDate(booksModel.getUpdatedDate())
                 .build();

@@ -20,4 +20,5 @@ public class BooksResponse {
     private LocalDateTime  createdDate;
     private LocalDateTime updatedDate;
     private String status;
+    private String price;
 }
