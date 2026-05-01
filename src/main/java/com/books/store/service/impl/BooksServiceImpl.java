@@ -76,6 +76,12 @@ public class BooksServiceImpl implements BooksService {
         optionalBooks.ifPresent(booksRepository::delete);
     }
 
+    /**
+     * Update book details
+     * @param emailId emailId
+     * @param request boor request
+     * @return book response
+     */
     @Override
     public BooksResponse updateBook(String emailId, BooksRequest request) {
         Optional<BooksModel> optionalBooks = booksRepository.findByEmailOfSeller(emailId);
